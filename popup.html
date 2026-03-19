@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>YouTube Link Catcher</title>
+    <link rel="stylesheet" href="popup.css"/>
+  </head>
+  <body>
+    <img src="panda.png" alt="" class="pandaIcon"/>
+    <header>
+      <div class="title">YouTube Link Catcher</div>
+      <div class="subtitle" id="status">Hazır</div>
+    </header>
+    <section class="controls">
+      <div class="field">
+        <label for="maxSources" class="fieldLabel">Kaynak ekleme üst limiti</label>
+        <input id="maxSources" class="fieldInput" type="number" min="1" step="1" placeholder="Örn: 50"/>
+      </div>
+      <div class="buttons">
+        <button id="scanBtn" class="primary">Tara</button>
+        <button id="copyBtn" disabled>Kopyala</button>
+        <button id="clearBtn" class="danger">Temizle</button>
+      </div>
+      <div class="buttons">
+        <button id="notebooklmBtn" class="accent" disabled>NotebookLM'e Aktar</button>
+      </div>
+      <div class="hint">Not: Önce NotebookLM açın, bir sayfa oluşturun ve tekrar programa dönüp NotebookLM'e Aktar butonuna basın. Eğer aktarma yapmaz ise Kopyala'ya basarak linkleri alın ve NotebookLM'e manuel olarak yapıştırın.</div>
+    </section>
+    <section class="results">
+      <div class="meta"><span id="count">0</span> link <span class="dot">•</span> <span id="scannedAt">-</span></div>
+      <textarea id="output" readonly spellcheck="false"></textarea>
+    </section>
+    <footer>Sadece açık YouTube sekmesindeki görünen linkleri yakalar.</footer>
+    <a class="bmac" href="https://buymeacoffee.com/turkimdb" target="_blank" rel="noopener noreferrer" title="Bağış: Buy Me a Coffee" aria-label="Bağış: Buy Me a Coffee"><span class="bmacIcon" aria-hidden="true">☕</span></a>
+    <script src="popup.js"></script>
+  </body>
+</html>

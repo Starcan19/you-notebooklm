@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Link Catcher",
+  "version": "1.0.0",
+  "description": "Captures YouTube video links visible on the current YouTube page and lets you copy them.",
+  "action": {
+    "default_title": "YouTube Link Catcher",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["activeTab", "tabs", "scripting", "clipboardWrite"],
+  "host_permissions": [
+    "https://youtube.com/*",
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*",
+    "https://*.youtube.com/*",
+    "https://youtu.be/*",
+    "https://notebooklm.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://youtube.com/*",
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://*.youtube.com/*",
+        "https://youtu.be/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://notebooklm.google.com/*"],
+      "js": ["notebooklm-content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
